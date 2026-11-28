@@ -49,7 +49,7 @@ The color picker lists 4:4:4 choices with the note "Coming soon". They are only 
 
 <NativePlatformVideoPathsTable />
 
-HDR needs a 10-bit HEVC or AV1 hardware path on the platform and an HDR-capable output. H.264 and software decoding are SDR only. On Linux, HDR output needs a single-screen Wayland session with color management; X11 stays SDR.
+HDR needs a 10-bit HEVC or AV1 hardware path on the platform and an HDR-capable output. H.264 and software decoding are SDR only. On Linux, HDR output needs a Wayland window fully contained on an output with a complete PQ description and HDR target headroom through `color-management-v1`, plus a Vulkan surface exposing scRGB or HDR10; X11 stays SDR. On `main` / upcoming 1.0.6 the window no longer requires a single-monitor desktop: multi-monitor setups work when the OpenNOW window stays entirely on one HDR output.
 
 ## Recovery
 
@@ -57,6 +57,7 @@ The streamer requests retransmission of lost video packets, uses forward error c
 
 - After unrecoverable loss, the streamer reports the lost frame range to the server (reference-frame invalidation) and holds back frames that depend on it until a recovery frame arrives. An IDR request remains the backstop.
 - When the chosen codec, chroma, or HDR mode cannot be decoded, launch falls back to a profile that can be (for example 4:4:4 to 4:2:0, or HDR to SDR) instead of failing. Each fallback is recorded in diagnostics.
+- On `main` / upcoming 1.0.6, native connection recovery refreshes the active seat through `session.poll`, then claims and polls the same seat with `signalingReconnect: true` before `streamer.prepare`. The next signaling connection sends `reconnect=1`; fresh launches keep the ordinary handshake. Returning to a running WebRTC seat that was started with WebRTC requires **WebRTC compatibility mode** set to **On** (`session_transport_not_enabled` otherwise).
 - Game audio passes through a timestamp-ordered jitter buffer (45 to 200 ms), and the microphone sends plain Opus on the bundle's fixed payload type 111 and SSRC 1.
 
 ## Packaging
@@ -69,7 +70,7 @@ Look for assets named `OpenNOW-Qt-…` in [GitHub Releases](https://github.com/O
 
 ## Local JSON protocol
 
-The embedded engine speaks a versioned local JSON protocol (protocol **8** in v1.0.5, unchanged from v1.0.4; protocol 7 in v1.0.3) through the FFI command/response/event callbacks. The FFI ABI version is **18** in v1.0.5, also 18 in v1.0.4 and 15 in v1.0.3; it was 11 in v1.0.2, 12 from v1.0.3-nightly.983.1, 13 from v1.0.3-nightly.1026.1, 15 from v1.0.3-nightly.1107.1, and 16 from v1.0.4-nightly.1515.1. Important user-facing capabilities include:
+The embedded engine speaks a versioned local JSON protocol (protocol **8** in v1.0.5 and on `main` / upcoming 1.0.6, unchanged from v1.0.4; protocol 7 in v1.0.3) through the FFI command/response/event callbacks. The FFI ABI version is **18** in v1.0.5 and on `main` / upcoming 1.0.6, also 18 in v1.0.4 and 15 in v1.0.3; it was 11 in v1.0.2, 12 from v1.0.3-nightly.983.1, 13 from v1.0.3-nightly.1026.1, 15 from v1.0.3-nightly.1107.1, and 16 from v1.0.4-nightly.1515.1. Important user-facing capabilities include:
 
 - session start/stop and telemetry
 - microphone enable/toggle/state
@@ -90,7 +91,7 @@ See the upstream [streamer README](https://github.com/OpenCloudGaming/OpenNOW/bl
 | macOS | `~/Library/Application Support/OpenNOW` |
 | Linux | `$XDG_CONFIG_HOME/OpenNOW`, or `~/.config/OpenNOW` |
 
-`OPENNOW_DATA_DIR` replaces the data directory. The export can include `native-streamer.log` and `qt-native.log` and their `.previous` copies. Neither log contains SRTP keys, ICE credentials, or packet payloads.
+`OPENNOW_DATA_DIR` replaces the data directory. The export can include `native-streamer.log` and `qt-native.log` and their `.previous` copies. On `main` / upcoming 1.0.6 it also includes `core-process.log` and refreshes a combined, redacted `master.log` with timestamp-ordered core, Qt, streamer, and child-process traces. Neither log contains SRTP keys, ICE credentials, or packet payloads.
 
 When reporting black screens, say whether the entire application window is black or only the video surface is black. Include GPU, driver, package name, and the diagnostics export. Audio alone does not prove that video is arriving.
 

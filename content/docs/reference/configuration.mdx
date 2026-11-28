@@ -17,7 +17,7 @@ Desktop streaming defaults to native NVST (`streamClientMode: "native"`, `transp
 </Callout>
 
 <Callout type="warn" title="Known remaining limits">
-Prefer a **4:2:0** color profile. YUV **4:4:4** choices are labeled **Coming soon** because they are not working correctly. Alliance Partner sign-in remains available, but Alliance Partners may not work correctly. Keep NVIDIA as the fallback when an Alliance stream fails. Both limits remain in v1.0.5.
+Prefer a **4:2:0** color profile. YUV **4:4:4** choices are labeled **Coming soon** because they are not working correctly. Alliance Partner sign-in remains available, but Alliance Partners may not work correctly. Keep NVIDIA as the fallback when an Alliance stream fails. Both limits remain in v1.0.5 and on `main` / upcoming 1.0.6.
 </Callout>
 
 ## File locations
@@ -47,7 +47,7 @@ Settings locations below refer to the desktop Settings screen. Rows marked "Adva
 | `nativeVideoBackend` | `string` | `"auto"` | `auto`, `d3d11`, `d3d12`, `nvdec`, `cuda`, `vaapi`, `v4l2`, `vulkan`, `videotoolbox`, or `software`. Settings lists only the backends available on your platform. Applies to the next stream. **Settings → Stream → Advanced → Video backend** |
 | `audioOutputDevice` | `string` | `""` | Opaque audio output ID; empty means the system default. Applies to the next session. **Settings → Audio → Output device** |
 | `windowsGpuDeviceId` | `string` | `""` | Selected GPU; empty means the first GPU that can hardware-decode. Applies after restarting OpenNOW. **Settings → Stream → Graphics processor** (shown when more than one GPU is available) |
-| `enableHdr` | `boolean` | `false` | Requests HDR10. Requires a Performance or Ultimate membership and a 10-bit H.265 or AV1 hardware decoder. A store version whose catalog entry does not list HDR streams in SDR, with a one-time **Streaming in SDR** notice for that game; the setting stays on and unknown catalog data keeps the HDR request. **Settings → Stream → HDR** |
+| `enableHdr` | `boolean` | `false` | Requests HDR10. Requires a Performance or Ultimate membership and a 10-bit H.265 or AV1 hardware decoder. On `main` / upcoming 1.0.6, when the decoder supports 10-bit SDR but the selected video backend cannot present HDR, Settings shows **HDR output is unavailable on this video backend. 10-bit SDR is supported.** A store version whose catalog entry does not list HDR streams in SDR, with a one-time **Streaming in SDR** notice for that game; the setting stays on and unknown catalog data keeps the HDR request. **Settings → Stream → HDR** |
 | `upscaling` | `string` | `"off"` | `off`, `metalfx` (macOS), or `fsr1` (Windows and Linux). **Settings → Stream → Upscaling** |
 | `upscalingSharpness` | `number` | `10` | Clarity, 0–15. MetalFX sharpens before upscaling; FSR 1 sharpens after. **Settings → Stream → Clarity** |
 | `upscalingDenoise` | `number` | `0` | Noise reduction, 0–20, before MetalFX upscaling. macOS only. **Settings → Stream → Noise Reduction** |
@@ -109,6 +109,7 @@ Stream shortcuts are edited in **Settings → Controls → Shortcuts**. The page
 | `shortcutToggleFrameGeneration` | `string` | `"Ctrl+Shift+G"` | Turn frame generation on or off in the running stream. In v1.0.5 and v1.0.4, and in nightlies; not in v1.0.3 |
 | `microphoneMode` | `string` | `"disabled"` | `disabled` or `voice-activity` (labeled **Open microphone**). Applies to the next session. **Settings → Audio → Microphone** |
 | `controllerMode` | `boolean` | `true` | Lets controllers drive the OpenNOW interface outside gameplay. **Settings → Controls → Controller input** |
+| `swapControllerAB` | `boolean` | `false` | On `main` / upcoming 1.0.6. Reverses the A and B inputs sent to the game (labeled **Swap A and B in games**). Does not change shell or Guide navigation glyphs. **Settings → Controls** |
 | `controllerLeftStickDeadzone` | `number` | `5` | Left-stick dead zone in percent, 0–50. **Settings → Controls → Left stick dead zone** |
 | `controllerRightStickDeadzone` | `number` | `5` | Right-stick dead zone in percent, 0–50. **Settings → Controls → Right stick dead zone** |
 | `controllerVibrationIntensity` | `number` | `100` | Vibration strength in percent, 0–100. **Settings → Controls → Controller vibration** |
@@ -175,7 +176,7 @@ These keys exist in `settings.json` and are normalized, but no v1.0.5 Settings p
 
 ## Diagnostics
 
-Use **Settings → About & support → Export** to write a redacted diagnostic report. The report is saved as `opennow-diagnostics-<timestamp>.txt` under `diagnostics/` in the data directory. It contains the previous and current core logs and bounded tails of `native-streamer.log` and `qt-native.log`. Secrets, URLs, tokens, e-mail addresses, and local user paths are redacted. Do not post credentials, tokens, or unredacted account details to public issues.
+Use **Settings → About & support → Export** to write a redacted diagnostic report. The report is saved as `opennow-diagnostics-<timestamp>.txt` under `diagnostics/` in the data directory. It contains the previous and current core logs and bounded tails of `native-streamer.log` and `qt-native.log`. On `main` / upcoming 1.0.6 the export also covers `core-process.log` and refreshes a combined, redacted `master.log` (timestamp-ordered core, Qt, streamer, and child-process traces with bounded history from each source). Secrets, URLs, tokens, e-mail addresses, and local user paths are redacted. Do not post credentials, tokens, or unredacted account details to public issues.
 
 ## Related pages
 

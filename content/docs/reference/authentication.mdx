@@ -57,7 +57,7 @@ Saved session data includes:
 
 The core renews a token when it is within 10 minutes of expiry, and a client token within 5 minutes. It tries the client token first and then the refresh token. If renewal fails while the old token is still valid, OpenNOW keeps using it and retries later. If NVIDIA reports the token as revoked or invalid, the saved account is removed and you must sign in again.
 
-The core refreshes tokens before they expire. If refresh fails and the token is expired, the saved session is cleared and the user must log in again. Session recovery keeps seat ownership across reconnect paths where the server still owns the session; closing OpenNOW with an active stream disconnects that cloud session after confirmation.
+The core refreshes tokens before they expire. If refresh fails and the token is expired, the saved session is cleared and the user must log in again. Session recovery keeps seat ownership across reconnect paths where the server still owns the session; closing OpenNOW with an active stream disconnects that cloud session after confirmation. On `main` / upcoming 1.0.6, native recovery claims the same seat with `signalingReconnect: true` so the next signaling connection sends `reconnect=1`, and returning to a WebRTC seat that requires that transport shows **Set WebRTC compatibility mode to On to return to this game, or end it here.**
 
 ## User profile
 

@@ -123,8 +123,9 @@ Changing codec, resolution, FPS, bitrate, backend, and region together makes the
 ## Input, controller, and microphone
 
 - **Mouse does not control the game:** click the stream to acquire pointer lock. Use the configured release shortcut (default `F8`) before interacting with OpenNOW again.
-- **Keyboard mapping is wrong:** set **Settings → Controls → Keyboard layout** to match your physical keyboard, then start a new session. The layout applies to the next session, not to an active stream. Linux gameplay keys follow physical positions (including German/Swedish OEM fixes); see [Input](/docs/reference/input).
-- **Controller is not detected:** connect it before launching, verify the operating system sees it, then restart OpenNOW. Close remapping software temporarily if it creates duplicate virtual controllers. An exclusive controller selection is preserved across disconnects when possible; the Settings label shows **Selected controller disconnected** until that pad returns.
+- **Keyboard mapping is wrong:** set **Settings → Controls → Keyboard layout** to match your physical keyboard, then start a new session. The layout applies to the next session, not to an active stream. Linux gameplay keys follow physical positions (including German/Swedish OEM fixes). On `main` / upcoming 1.0.6, Spanish and Latin American Spanish use US physical keys and GeForce NOW applies the Spanish layout on the server; see [Input](/docs/reference/input).
+- **Controller is not detected:** connect it before launching, verify the operating system sees it, then restart OpenNOW. Close remapping software temporarily if it creates duplicate virtual controllers. An exclusive controller selection is preserved across disconnects when possible; the Settings label shows **Selected controller disconnected** until that pad returns. On `main` / upcoming 1.0.6, use **Settings → Controls → Swap A and B in games** when the face buttons feel reversed in the game.
+- **macOS pointer missing or queue list will not scroll:** on `main` / upcoming 1.0.6 the stream keeps a local arrow when the host hands off cursor drawing before a shape arrives, and the free-tier server/queue picker accepts trackpad scrolling while open.
 - **Console mode is hard to leave or keeps starting:** move the mouse or press a key; **Settings → Console mode → Leave console mode on keyboard or mouse input** (`leaveConsoleOnPointer`) is on by default. Turn off **Start in console mode** and **Enter console mode when a gamepad is the only input** if the app keeps opening in console mode. Console mode changes the browsing UI but does not change NVIDIA account state.
 - **Clipboard paste does nothing:** turn on **Settings → Controls → Clipboard paste** (default off), make sure keyboard input is active in the stream, then press `Ctrl+V` (`Command+V` on macOS). Each paste sends up to 64 KiB of text. There is no automatic clipboard sync.
 - **Microphone is silent:** grant microphone permission to OpenNOW at the operating-system level, set **Settings → Audio → Microphone** to **Open microphone** (default **Disabled**), and reconnect the stream so capture is negotiated again. If Settings says microphone capture is unavailable in this build, that build cannot capture audio.
@@ -142,7 +143,7 @@ To isolate a transport problem, set **Settings → Network → WebRTC compatibil
 1. Keep the **video backend** on **Auto** unless isolating a specific API.
 2. Restart the stream after changing codec, resolution, color quality, or backend.
 3. On black-screen reports, distinguish an entirely black application window from a stream-only black video surface.
-4. Use **Settings → About & support → Copy diagnostics → Export**. OpenNOW saves a redacted `opennow-diagnostics-<timestamp>.txt` file in its diagnostics directory and opens it. The report includes the current and previous run logs and bounded tails of `native-streamer.log` and `qt-native.log`. Secrets, URLs, tokens, e-mail addresses, and local user paths are redacted.
+4. Use **Settings → About & support → Copy diagnostics → Export**. OpenNOW saves a redacted `opennow-diagnostics-<timestamp>.txt` file in its diagnostics directory and opens it. The report includes the current and previous run logs and bounded tails of `native-streamer.log` and `qt-native.log`. On `main` / upcoming 1.0.6 it also covers `core-process.log` and a combined `master.log`. Secrets, URLs, tokens, e-mail addresses, and local user paths are redacted.
 5. Include GPU, driver version, platform package name (`OpenNOW-Qt-…`), and whether the same account/game works in the official GeForce NOW client.
 
 Use [Native Streamer](/docs/reference/native-streamer) for packaging, GPU presentation, and protocol details.
@@ -160,7 +161,7 @@ Local settings and authentication are separate. Close OpenNOW before moving or d
 
 ## Collect a useful report
 
-On desktop, prefer **Settings → About & support → Copy diagnostics → Export**. When `showSessionReport` is on (default), the **Session report** after a stream shows the transport, media backend, first-frame time, recoveries, and drop counts; **Open diagnostics** on that report shows the redacted recovery timeline.
+On desktop, prefer **Settings → About & support → Copy diagnostics → Export**. When `showSessionReport` is on (default), the **Session report** after a stream shows the transport, media backend, first-frame time, recoveries, and drop counts; **Open diagnostics** on that report shows the redacted recovery timeline. On `main` / upcoming 1.0.6 the report scrolls when metrics overflow, and returning to a still-running WebRTC seat needs **Settings → Network → WebRTC compatibility mode** set to **On** (otherwise the conflict overlay tells you to turn it on or end the game).
 
 If you file outside the app, include the following in a [GitHub issue](https://github.com/OpenCloudGaming/OpenNOW/issues) or the [OpenNOW Discord](https://discord.gg/8EJYaJcNfD):
 
