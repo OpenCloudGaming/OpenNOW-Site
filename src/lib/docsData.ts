@@ -203,7 +203,7 @@ export const gstreamerRuntimeStrategies: GStreamerRuntimeStrategy[] = [
     referenceStrategy:
       'Embedded FFI inside the app bundle; stable packages are Developer ID–signed and notarized, nightlies use ad-hoc signatures and are not notarized',
     releaseBehavior:
-      'DMG or ZIP installs to Applications on macOS 13 or later. Published Latest v1.0.4 ships signed and notarized DMGs for Apple Silicon and Intel; the ZIP is Apple Silicon only. Nightlies publish the DMGs only',
+      'DMG or ZIP installs to Applications on macOS 13 or later. Published Latest v1.0.6 ships signed and notarized DMGs for Apple Silicon and Intel (Intel DMG available since v1.0.4); the ZIP is Apple Silicon only. Nightlies publish the DMGs only',
     artifacts:
       '`OpenNOW-Qt-<version>-Darwin-arm64.dmg`, `.zip`; Intel `Darwin-x64.dmg` (and `.zip` when published)',
   },

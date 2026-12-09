@@ -8,7 +8,7 @@ interface NightlyProps {
   children?: ReactNode;
 }
 
-const stableRelease = 'v1.0.5';
+const stableRelease = 'v1.0.6';
 
 function NightlyBadge({ since }: { since: string }) {
   return (
