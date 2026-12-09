@@ -37,7 +37,7 @@ GitHub Releases include Linux x64 and ARM64 Flatpak bundles, `OpenNOW-Qt-<versio
 
 Every v1.0.5 package has a sibling `<package>.manifest.json` with an Ed25519 signature. The built-in updater verifies that signature before it installs an update. The macOS DMGs and the Apple Silicon ZIP are Developer ID–signed and notarized. Windows packages are not Authenticode-signed, so SmartScreen or an unknown-publisher warning can appear. `SHA256SUMS` detects corrupted downloads; it does not verify who published a package.
 
-**Settings → Updates** has **Check for updates**, optional automatic checks and downloads, and an **Update channel** choice (**Stable** or **Nightly**). Installing an update always asks for confirmation. v1.0.1 already trusts the same update key, so it can update in-app. v1.0.0 and other builds without the pinned key need one manual install of v1.0.5. Nightlies are not notarized and use ad-hoc macOS signatures, so install manually once when you switch between the stable and nightly channels on macOS. Flatpak builds have no in-app update path.
+**Settings → Updates** has **Check for updates**, optional automatic checks and downloads, and an **Update channel** choice (**Stable** or **Nightly**). Installing an update always asks for confirmation. v1.0.1 already trusts the same update key, so it can update in-app. v1.0.0 and other builds without the pinned key need one manual install of v1.0.5. Nightlies are not notarized and use ad-hoc macOS signatures, so install manually once when you switch between the stable and nightly channels on macOS. Flatpak builds have no in-app update path. FreeBSD builds on `main` also disable in-app updates: the app reports that OpenNOW is managed by the FreeBSD package system and asks you to update with `pkg upgrade` or by rebuilding the port. GitHub Releases publish no FreeBSD package.
 
 A status-bar chip appears when an update needs an action, and stays hidden while OpenNOW is up to date. The console update screen is unchanged.
 
@@ -71,7 +71,7 @@ Use `main` for the stable source (the upcoming **1.0.6** line; Latest packages r
 - CMake 3.24+ and a C++20 toolchain
 - SDL3, Rust with Cargo, and the media dependencies for your platform
 
-Linux also needs `pkg-config`, `libwayland-dev`, and `wayland-protocols`, even for X11 builds, plus the `libva`, `libva-drm`, and `libdrm` development packages and libclang for the native streamer. ARM64 Linux also needs the `libudev` development package. You do not need Node.js or npm to build or run the desktop app.
+Linux also needs `pkg-config`, `libwayland-dev`, and `wayland-protocols`, even for X11 builds, plus the `libva`, `libva-drm`, and `libdrm` development packages and libclang for the native streamer. ARM64 Linux also needs the `libudev` development package. FreeBSD support is on `main` / coming in the next release: CMake treats FreeBSD like Linux, so you need the same Wayland client/protocols/scanner, `libva`, `libva-drm`, `libdrm`, and libclang media stack, a Qt 6.8+ build with Vulkan enabled, system FFmpeg (FreeBSD links it instead of the vendored copy), and system SDL2 from `devel/sdl20` via pkg-config, in addition to SDL3 for the Qt shell. There is still no FreeBSD GitHub Releases asset; build from source and update later with `pkg upgrade` or by rebuilding a port if you package it yourself. You do not need Node.js or npm to build or run the desktop app.
 
 ```bash
 git clone --branch main https://github.com/OpenCloudGaming/OpenNOW.git
@@ -81,7 +81,7 @@ cmake --build build/opennow-qt
 ctest --test-dir build/opennow-qt --output-on-failure
 ```
 
-The development executable is normally `build/opennow-qt/OpenNOW.exe` on Windows and `build/opennow-qt/opennow-qt` on Linux. See the [Qt app guide](https://github.com/OpenCloudGaming/OpenNOW/blob/main/opennow-qt/README.md) for platform-specific details, hardware notes, and acceptance checks.
+The development executable is normally `build/opennow-qt/OpenNOW.exe` on Windows and `build/opennow-qt/opennow-qt` on Linux and FreeBSD. See the [Qt app guide](https://github.com/OpenCloudGaming/OpenNOW/blob/main/opennow-qt/README.md) for platform-specific details, hardware notes, and acceptance checks.
 
 ## Local data
 

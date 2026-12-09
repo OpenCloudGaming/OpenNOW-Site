@@ -94,6 +94,12 @@ export const nativePlatformVideoPaths: NativePlatformVideoPath[] = [
     preferredPaths:
       'Auto uses Vulkan Video on the shared Vulkan device when it supports the negotiated profile, otherwise a CUDA, VA-API, or V4L2 decoder that does. Presentation always uses Vulkan. Auto never switches to software: choose Software (CPU) for bundled FFmpeg decode, which is limited to 8-bit 4:2:0 SDR.',
   },
+  {
+    platform: 'FreeBSD',
+    concisePaths: 'VA-API hardware decode; system FFmpeg software on request; Vulkan presentation (on `main` / next release)',
+    preferredPaths:
+      'CMake treats FreeBSD like Linux for the streamer: host VA-API for hardware decode and system FFmpeg for Software (CPU), which is limited to 8-bit 4:2:0 SDR. V4L2 stays Linux-only. Presentation uses Vulkan. Auto never switches to software. Wayland HDR follows the same color-management-v1 path as Linux.',
+  },
 ];
 
 export const nativeStreamerEnvironmentVariables: NativeStreamerEnvironmentVariable[] = [
@@ -183,6 +189,14 @@ export const gstreamerRuntimeStrategies: GStreamerRuntimeStrategy[] = [
     releaseBehavior:
       'AppImage recommended, with a `.zsync` sidecar for external delta-update tools. DEBs bundle Qt, QML plugins, SDL3, and the media runtime under `/opt/opennow`. The Flatpak (`io.github.opencloudgaming.OpenNOW`, x86_64) is a local or workflow build only and has no in-app updates',
     artifacts: '`OpenNOW-Qt-<version>-Linux-<arch>.AppImage`, `.AppImage.zsync`, `.deb`; Flatpak via workflow or local build',
+  },
+  {
+    platform: 'FreeBSD',
+    referenceStrategy:
+      'Same embedded FFI as Linux on `main` / the next release: system FFmpeg software decoding and native H.264 VA-API; GPU drivers stay on the host',
+    releaseBehavior:
+      'No GitHub Releases package, Flathub listing, or official FreeBSD port yet. Build from source. In-app updates are disabled; update with `pkg upgrade` or by rebuilding a port',
+    artifacts: 'None published; a `.txz` asset is never selected for updates',
   },
   {
     platform: 'macOS Apple Silicon / Intel',

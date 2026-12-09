@@ -15,6 +15,7 @@ OpenNOW's active desktop client lives in `opennow-qt/` in the [OpenCloudGaming/O
 - Rust/Cargo
 - Platform media dependencies for the native streamer
 - Linux: `pkg-config`, `libwayland-dev`, and `wayland-protocols` (required even for X11 builds), the `libva`, `libva-drm`, and `libdrm` development packages, and libclang; ARM64 Linux also needs the `libudev` development package
+- FreeBSD (on `main` / coming in the next release): the same Wayland client/protocols/scanner, `libva`, `libva-drm`, `libdrm`, and libclang stack; Qt 6.8+ built with Vulkan; system FFmpeg; and system SDL2 (`devel/sdl20`) via pkg-config, in addition to SDL3. CMake treats FreeBSD like Linux for the Qt app and native streamer
 - A GeForce NOW account for end-to-end session testing
 
 ```bash
@@ -25,7 +26,7 @@ cmake --build build/opennow-qt
 ctest --test-dir build/opennow-qt --output-on-failure
 ```
 
-`main` is the stable line: releases are published from it, and it also carries fixes merged since the newest release. Use `dev` instead of `main` for ongoing development. Point `CMAKE_PREFIX_PATH` at Qt and SDL3 when they are not already discoverable. The development executable is normally `build/opennow-qt/OpenNOW.exe` on Windows and `build/opennow-qt/opennow-qt` on Linux.
+`main` is the stable line: releases are published from it, and it also carries fixes merged since the newest release. Use `dev` instead of `main` for ongoing development. Point `CMAKE_PREFIX_PATH` at Qt and SDL3 when they are not already discoverable. The development executable is normally `build/opennow-qt/OpenNOW.exe` on Windows and `build/opennow-qt/opennow-qt` on Linux and FreeBSD.
 
 ## Common commands
 
@@ -37,7 +38,7 @@ ctest --test-dir build/opennow-qt --output-on-failure
 | `cmake --build build/opennow-qt --target opennow-ci-unit-tests` then `ctest --test-dir build/opennow-qt -L ci-unit --output-on-failure` | Run only the headless `ci-unit` Qt tests that CI runs |
 | `cmake --build build/opennow-qt --config Release --target package` | Create CPack packages: ZIP on Windows, DMG and ZIP on macOS, DEB on Linux |
 
-The Qt CMake build compiles `opennow-streamer-ffi` with Cargo's release profile and links the resulting shared library into the app, including in Debug builds. On Linux it enables the bundled FFmpeg software decoder and native H.264 VA-API. There is no separate packaged streamer executable.
+The Qt CMake build compiles `opennow-streamer-ffi` with Cargo's release profile and links the resulting shared library into the app, including in Debug builds. On Linux it enables the bundled FFmpeg software decoder and native H.264 VA-API. On FreeBSD it enables the same VA-API path and links system FFmpeg instead of the vendored copy. There is no separate packaged streamer executable.
 
 A direct developer CPack DEB uses the distribution's Qt and SDL3, so it needs Qt 6.8+ and SDL3 on the target system. Release DEBs instead bundle the AppImage runtime under `/opt/opennow`.
 
@@ -89,6 +90,6 @@ Current package matrix:
 
 <ReleasePackageMatrixTable />
 
-The Linux row above covers the AppImage and DEB. GitHub Releases also include `OpenNOW-Qt-<version>-Linux-x64.flatpak` and `OpenNOW-Qt-<version>-Linux-arm64.flatpak`. They are not on Flathub. The **Qt Flatpak build** workflow uploads artifacts and does not publish a release by itself.
+The Linux row above covers the AppImage and DEB. GitHub Releases also include `OpenNOW-Qt-<version>-Linux-x64.flatpak` and `OpenNOW-Qt-<version>-Linux-arm64.flatpak`. They are not on Flathub. The **Qt Flatpak build** workflow uploads artifacts and does not publish a release by itself. FreeBSD builds from source on `main` / the next release and has no published release asset.
 
 Manual publication details live in the upstream [nightly guide](https://github.com/OpenCloudGaming/OpenNOW/blob/main/docs/qt-nightly-release.md), [release-candidate guide](https://github.com/OpenCloudGaming/OpenNOW/blob/main/docs/qt-release-candidate.md), and [stable release guide](https://github.com/OpenCloudGaming/OpenNOW/blob/main/docs/qt-unsigned-stable-release.md). Prefer those docs over historical Electron packaging notes.
