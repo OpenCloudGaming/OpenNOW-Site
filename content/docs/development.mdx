@@ -15,6 +15,7 @@ OpenNOW's active desktop client lives in `opennow-qt/` in the [OpenCloudGaming/O
 - Rust/Cargo
 - Platform media dependencies for the native streamer
 - Linux: `pkg-config`, `libwayland-dev`, and `wayland-protocols` (required even for X11 builds), the `libva`, `libva-drm`, and `libdrm` development packages, and libclang; ARM64 Linux also needs the `libudev` development package
+- FreeBSD (on `main` / coming in the next release): the same Wayland client/protocols/scanner, `libva`, `libva-drm`, `libdrm`, and libclang stack; Qt 6.8+ built with Vulkan; system FFmpeg; and system SDL2 (`devel/sdl20`) via pkg-config, in addition to SDL3. CMake treats FreeBSD like Linux for the Qt app and native streamer
 - A GeForce NOW account for end-to-end session testing
 
 ```bash
@@ -25,7 +26,7 @@ cmake --build build/opennow-qt
 ctest --test-dir build/opennow-qt --output-on-failure
 ```
 
-`main` is the stable line: releases are published from it, and it also carries fixes merged since the newest release. Use `dev` instead of `main` for ongoing development. Point `CMAKE_PREFIX_PATH` at Qt and SDL3 when they are not already discoverable. The development executable is normally `build/opennow-qt/OpenNOW.exe` on Windows and `build/opennow-qt/opennow-qt` on Linux.
+`main` is the stable line: releases are published from it, and it also carries fixes merged since the newest release. Use `dev` instead of `main` for ongoing development. Point `CMAKE_PREFIX_PATH` at Qt and SDL3 when they are not already discoverable. The development executable is normally `build/opennow-qt/OpenNOW.exe` on Windows and `build/opennow-qt/opennow-qt` on Linux and FreeBSD.
 
 ## Common commands
 
@@ -37,7 +38,7 @@ ctest --test-dir build/opennow-qt --output-on-failure
 | `cmake --build build/opennow-qt --target opennow-ci-unit-tests` then `ctest --test-dir build/opennow-qt -L ci-unit --output-on-failure` | Run only the headless `ci-unit` Qt tests that CI runs |
 | `cmake --build build/opennow-qt --config Release --target package` | Create CPack packages: ZIP on Windows, DMG and ZIP on macOS, DEB on Linux |
 
-The Qt CMake build compiles `opennow-streamer-ffi` with Cargo's release profile and links the resulting shared library into the app, including in Debug builds. On Linux it enables the bundled FFmpeg software decoder and native H.264 VA-API. There is no separate packaged streamer executable.
+The Qt CMake build compiles `opennow-streamer-ffi` with Cargo's release profile and links the resulting shared library into the app, including in Debug builds. On Linux it enables the bundled FFmpeg software decoder and native H.264 VA-API. On FreeBSD it enables the same VA-API path and links system FFmpeg instead of the vendored copy. There is no separate packaged streamer executable.
 
 A direct developer CPack DEB uses the distribution's Qt and SDL3, so it needs Qt 6.8+ and SDL3 on the target system. Release DEBs instead bundle the AppImage runtime under `/opt/opennow`.
 
@@ -81,14 +82,14 @@ Workflows in `.github/workflows/` on `main`:
 | `decky` (`decky.yml`) | Pull requests and pushes to `dev` or `main` that touch `decky/`, the update public key, or the workflow | Runs the plugin's backend and frontend tests, typecheck, build, and package. A push to `dev` publishes one immutable `decky-v<version>` prerelease per plugin version in `decky/package.json`, and an existing tag is not republished |
 | `CodeQL Advanced` (`codeql.yml`) | Pushes, pull requests, weekly schedule | Code scanning |
 
-Public Qt packages use names like `OpenNOW-Qt-<version>-…`. `main` carries the **1.0.6** source (`project(OpenNOWQt VERSION 1.0.6)`); **v1.0.5** remains the published Latest GitHub release until the next stable promotion. Production workflows build and publish from `main` through `qt-release-candidate` → `qt-stable-release`. Nightlies (`vX.Y.Z-nightly.<run>.<attempt>`, where `X.Y.Z` must be newer than the published stable) are published from `dev` by a manual `qt-ci` run with `publish_nightly=true`. They are prereleases and never replace the Latest release. `dev` also reports 1.0.6, so nightlies publish as `v1.0.6-nightly.*`. Windows packages now ship as `-setup.exe` and portable `.zip` only: the `.msi` installer is no longer built, so v1.0.3 is the last release that published one.
+Public Qt packages use names like `OpenNOW-Qt-<version>-…`. **v1.0.6** is the published Latest GitHub release. `main` still reports **1.0.6** (`project(OpenNOWQt VERSION 1.0.6)`) and also carries FreeBSD support that is not in the v1.0.6 tag yet; that ships in the next release. Production workflows build and publish from `main` through `qt-release-candidate` → `qt-stable-release`. Nightlies (`vX.Y.Z-nightly.<run>.<attempt>`, where `X.Y.Z` must be newer than the published stable) are published from `dev` by a manual `qt-ci` run with `publish_nightly=true`. They are prereleases and never replace the Latest release. Historical nightlies from before the stable promotion appear as `v1.0.6-nightly.*`. Windows packages now ship as `-setup.exe` and portable `.zip` only: the `.msi` installer is no longer built, so v1.0.3 is the last release that published one.
 
-The published Latest v1.0.5 release contains Windows x64/ARM64 `-setup.exe` and `.zip`; Linux x64/ARM64 `.AppImage`, `.deb`, and `.flatpak`; macOS DMGs for Apple Silicon and Intel plus the Apple Silicon `.zip`; two `.AppImage.zsync` sidecars; one `<asset>.manifest.json` per asset; `RELEASE-INFO.json`; and `SHA256SUMS`. That is 32 assets: 15 packages, 15 manifests, and the two metadata files. Nightlies publish the macOS DMGs only, one for Apple Silicon and one for Intel; their macOS ZIPs are CI validation artifacts.
+The published Latest v1.0.6 release contains Windows x64/ARM64 `-setup.exe` and `.zip`; Linux x64/ARM64 `.AppImage`, `.deb`, and `.flatpak`; macOS DMGs for Apple Silicon and Intel plus the Apple Silicon `.zip`; two `.AppImage.zsync` sidecars; one `<asset>.manifest.json` per asset; `RELEASE-INFO.json`; and `SHA256SUMS`. That is 32 assets: 15 packages, 15 manifests, and the two metadata files. Nightlies publish the macOS DMGs only, one for Apple Silicon and one for Intel; their macOS ZIPs are CI validation artifacts.
 
 Current package matrix:
 
 <ReleasePackageMatrixTable />
 
-The Linux row above covers the AppImage and DEB. GitHub Releases also include `OpenNOW-Qt-<version>-Linux-x64.flatpak` and `OpenNOW-Qt-<version>-Linux-arm64.flatpak`. They are not on Flathub. The **Qt Flatpak build** workflow uploads artifacts and does not publish a release by itself.
+The Linux row above covers the AppImage and DEB. GitHub Releases also include `OpenNOW-Qt-<version>-Linux-x64.flatpak` and `OpenNOW-Qt-<version>-Linux-arm64.flatpak`. They are not on Flathub. The **Qt Flatpak build** workflow uploads artifacts and does not publish a release by itself. FreeBSD builds from source on `main` / the next release and has no published release asset.
 
 Manual publication details live in the upstream [nightly guide](https://github.com/OpenCloudGaming/OpenNOW/blob/main/docs/qt-nightly-release.md), [release-candidate guide](https://github.com/OpenCloudGaming/OpenNOW/blob/main/docs/qt-release-candidate.md), and [stable release guide](https://github.com/OpenCloudGaming/OpenNOW/blob/main/docs/qt-unsigned-stable-release.md). Prefer those docs over historical Electron packaging notes.

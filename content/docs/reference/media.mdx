@@ -30,7 +30,7 @@ The Flatpak build has write access only to `OpenNOW/` in the Pictures folder (`-
 - Press the recording shortcut (default `F12`) to start and again to stop. Recording needs an active native stream.
 - The native streamer writes the source video (H.264, H.265, or AV1, as negotiated) and Opus game audio into Matroska. No extra video encoder runs while you play.
 - Recordings follow the stream's resolution, frame rate, and bitrate. To change them, change the stream settings in **Settings → Stream**.
-- File name: `OpenNOW-<game title>-<milliseconds since epoch>.mkv`. The streamer writes to a hidden `.<name>.mkv.part` file and renames it when the recording is finalized. If recording fails, the part file is deleted.
+- File name: `OpenNOW-<game title>-<milliseconds since epoch>.mkv`. The streamer writes to a hidden `.<name>.mkv.part` file and renames it when the recording is finalized. If recording fails, the part file is deleted. On FreeBSD, recording also needs a destination filesystem that supports hard links; otherwise OpenNOW refuses to start the recording.
 - A JPEG thumbnail is saved next to the recording as `<name>-thumb.jpg`. The Captures screen can regenerate it from the video (up to 960×540).
 
 ## Replay clips

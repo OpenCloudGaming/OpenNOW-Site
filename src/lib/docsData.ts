@@ -94,6 +94,12 @@ export const nativePlatformVideoPaths: NativePlatformVideoPath[] = [
     preferredPaths:
       'Auto uses Vulkan Video on the shared Vulkan device when it supports the negotiated profile, otherwise a CUDA, VA-API, or V4L2 decoder that does. Presentation always uses Vulkan. Auto never switches to software: choose Software (CPU) for bundled FFmpeg decode, which is limited to 8-bit 4:2:0 SDR.',
   },
+  {
+    platform: 'FreeBSD',
+    concisePaths: 'VA-API hardware decode; system FFmpeg software on request; Vulkan presentation (on `main` / next release)',
+    preferredPaths:
+      'CMake treats FreeBSD like Linux for the streamer: host VA-API for hardware decode and system FFmpeg for Software (CPU), which is limited to 8-bit 4:2:0 SDR. V4L2 stays Linux-only. Presentation uses Vulkan. Auto never switches to software. Wayland HDR follows the same color-management-v1 path as Linux.',
+  },
 ];
 
 export const nativeStreamerEnvironmentVariables: NativeStreamerEnvironmentVariable[] = [
@@ -185,11 +191,19 @@ export const gstreamerRuntimeStrategies: GStreamerRuntimeStrategy[] = [
     artifacts: '`OpenNOW-Qt-<version>-Linux-<arch>.AppImage`, `.AppImage.zsync`, `.deb`; Flatpak via workflow or local build',
   },
   {
+    platform: 'FreeBSD',
+    referenceStrategy:
+      'Same embedded FFI as Linux on `main` / the next release: system FFmpeg software decoding and native H.264 VA-API; GPU drivers stay on the host',
+    releaseBehavior:
+      'No GitHub Releases package, Flathub listing, or official FreeBSD port yet. Build from source. In-app updates are disabled; update with `pkg upgrade` or by rebuilding a port',
+    artifacts: 'None published; a `.txz` asset is never selected for updates',
+  },
+  {
     platform: 'macOS Apple Silicon / Intel',
     referenceStrategy:
       'Embedded FFI inside the app bundle; stable packages are Developer ID–signed and notarized, nightlies use ad-hoc signatures and are not notarized',
     releaseBehavior:
-      'DMG or ZIP installs to Applications on macOS 13 or later. Published Latest v1.0.4 ships signed and notarized DMGs for Apple Silicon and Intel; the ZIP is Apple Silicon only. Nightlies publish the DMGs only',
+      'DMG or ZIP installs to Applications on macOS 13 or later. Published Latest v1.0.6 ships signed and notarized DMGs for Apple Silicon and Intel (Intel DMG available since v1.0.4); the ZIP is Apple Silicon only. Nightlies publish the DMGs only',
     artifacts:
       '`OpenNOW-Qt-<version>-Darwin-arm64.dmg`, `.zip`; Intel `Darwin-x64.dmg` (and `.zip` when published)',
   },
