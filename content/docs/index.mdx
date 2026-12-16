@@ -25,7 +25,7 @@ OpenNOW's desktop client uses Qt Quick and an in-process native streamer. It rep
 </Callout>
 
 <Callout type="info" title="Current release">
-These docs describe the published **v1.0.6** release, the Latest on GitHub since 2026-11-28; its packages are named `OpenNOW-Qt-1.0.6-…`. Download Latest from [Releases](https://github.com/OpenCloudGaming/OpenNOW/releases/latest) or the [download picker](/#downloads). `main` still reports **1.0.6** (`project(OpenNOWQt VERSION 1.0.6)`) and also carries FreeBSD support that is not in the v1.0.6 tag yet; that ships in the next release. Nightly prereleases follow `vX.Y.Z-nightly.<run>.<attempt>`, where `X.Y.Z` must be newer than the published stable. Historical nightlies such as `v1.0.6-nightly.*` and older tags such as v0.5.5 remain on the Releases page.
+These docs describe the published **v1.0.7** release, the Latest on GitHub since 2026-12-11; its packages are named `OpenNOW-Qt-1.0.7-…`. Download Latest from [Releases](https://github.com/OpenCloudGaming/OpenNOW/releases/latest) or the [download picker](/#downloads). FreeBSD source support shipped in v1.0.7 (no FreeBSD GitHub package). `main` reports **1.0.8** (`project(OpenNOWQt VERSION 1.0.8)`) and restores signed Linux x64/ARM64 Flatpaks (KDE runtime 6.11), plus Linux Wayland HDR and video fixes that are not in the v1.0.7 tag yet; those ship in the upcoming v1.0.8 packages. Nightly prereleases follow `vX.Y.Z-nightly.<run>.<attempt>`, where `X.Y.Z` must be newer than the published stable. Historical nightlies such as `v1.0.7-nightly.*` and older tags such as v0.5.5 remain on the Releases page.
 </Callout>
 
 <Cards>
@@ -47,7 +47,7 @@ These docs describe the published **v1.0.6** release, the Latest on GitHub since
     **Download** an `OpenNOW-Qt-…` package from the [OpenNOW download picker](/#downloads) or [GitHub Releases](https://github.com/OpenCloudGaming/OpenNOW/releases).
   </Step>
   <Step>
-    **Install** the package for your platform: Windows x64/ARM64 `-setup.exe` or portable `.zip` (`.msi` only up to v1.0.3); Linux x64/ARM64 `.AppImage` (recommended) or `.deb`; macOS `.dmg` on Apple Silicon or Intel, or the Apple Silicon `.zip`. A Flatpak bundle is also published on GitHub Releases, and it is not on Flathub. Android, Nintendo Switch, and iOS remain separate projects.
+    **Install** the package for your platform: Windows x64/ARM64 `-setup.exe` or portable `.zip` (`.msi` only up to v1.0.3); Linux x64/ARM64 `.AppImage` (recommended) or `.deb`; macOS `.dmg` on Apple Silicon or Intel, or the Apple Silicon `.zip`. Android, Nintendo Switch, and iOS remain separate projects.
   </Step>
   <Step>
     **Sign in** with your provider. Approve the request on the provider page that opens in your browser, or scan a QR code with another device. OpenNOW saves the session locally.
@@ -57,7 +57,7 @@ These docs describe the published **v1.0.6** release, the Latest on GitHub since
   </Step>
 </Steps>
 
-GitHub Releases also include Linux x64 and ARM64 `.flatpak` bundles.
+Linux x64 and ARM64 `.flatpak` bundles (`io.github.opencloudgaming.OpenNOW`, KDE runtime 6.11, not on Flathub) are restored in the signed inventory for upcoming **v1.0.8** / `main`. The published Latest **v1.0.7** release omits Flatpaks.
 
 ## Choose your docs path
 

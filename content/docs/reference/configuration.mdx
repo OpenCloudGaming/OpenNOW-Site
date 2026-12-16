@@ -17,7 +17,7 @@ Desktop streaming defaults to native NVST (`streamClientMode: "native"`, `transp
 </Callout>
 
 <Callout type="warn" title="Known remaining limits">
-Prefer a **4:2:0** color profile. YUV **4:4:4** choices are labeled **Coming soon** because they are not working correctly. Alliance Partner sign-in remains available, but Alliance Partners may not work correctly. Keep NVIDIA as the fallback when an Alliance stream fails. Both limits remain in v1.0.5 and v1.0.6.
+Prefer a **4:2:0** color profile. YUV **4:4:4** choices are labeled **Coming soon** because they are not working correctly. Alliance Partner sign-in remains available, but Alliance Partners may not work correctly. Keep NVIDIA as the fallback when an Alliance stream fails. Both limits remain in v1.0.5 through Latest v1.0.7.
 </Callout>
 
 ## File locations
@@ -47,7 +47,7 @@ Settings locations below refer to the desktop Settings screen. Rows marked "Adva
 | `nativeVideoBackend` | `string` | `"auto"` | `auto`, `d3d11`, `d3d12`, `nvdec`, `cuda`, `vaapi`, `v4l2`, `vulkan`, `videotoolbox`, or `software`. Settings lists only the backends available on your platform. Applies to the next stream. **Settings → Stream → Advanced → Video backend** |
 | `audioOutputDevice` | `string` | `""` | Opaque audio output ID; empty means the system default. Applies to the next session. **Settings → Audio → Output device** |
 | `windowsGpuDeviceId` | `string` | `""` | Selected GPU; empty means the first GPU that can hardware-decode. Applies after restarting OpenNOW. **Settings → Stream → Graphics processor** (shown when more than one GPU is available) |
-| `enableHdr` | `boolean` | `false` | Requests HDR10. Requires a Performance or Ultimate membership and a 10-bit H.265 or AV1 hardware decoder. Since v1.0.6, when the decoder supports 10-bit SDR but the selected video backend cannot present HDR, Settings shows **HDR output is unavailable on this video backend. 10-bit SDR is supported.** A store version whose catalog entry does not list HDR streams in SDR, with a one-time **Streaming in SDR** notice for that game; the setting stays on and unknown catalog data keeps the HDR request. **Settings → Stream → HDR** |
+| `enableHdr` | `boolean` | `false` | Requests HDR10. Requires a Performance or Ultimate membership and a 10-bit H.265 or AV1 hardware decoder. Since v1.0.6, when the decoder supports 10-bit SDR but the selected video backend cannot present HDR, Settings shows **HDR output is unavailable on this video backend. 10-bit SDR is supported.** A store version whose catalog entry does not list HDR streams in SDR, with a one-time **Streaming in SDR** notice for that game; the setting stays on and unknown catalog data keeps the HDR request. On `main` / upcoming **v1.0.8**, Linux Wayland also accepts KWin gamma 2.2 outputs that report luminance headroom (with SDR white above 500 nits) and prefers HDR10 during playback, keeping the library in SDR between streams. **Settings → Stream → HDR** |
 | `upscaling` | `string` | `"off"` | `off`, `metalfx` (macOS), or `fsr1` (Windows and Linux). **Settings → Stream → Upscaling** |
 | `upscalingSharpness` | `number` | `10` | Clarity, 0–15. MetalFX sharpens before upscaling; FSR 1 sharpens after. **Settings → Stream → Clarity** |
 | `upscalingDenoise` | `number` | `0` | Noise reduction, 0–20, before MetalFX upscaling. macOS only. **Settings → Stream → Noise Reduction** |
