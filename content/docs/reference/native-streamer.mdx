@@ -49,7 +49,7 @@ The color picker lists 4:4:4 choices with the note "Coming soon". They are only 
 
 <NativePlatformVideoPathsTable />
 
-HDR needs a 10-bit HEVC or AV1 hardware path on the platform and an HDR-capable output. H.264 and software decoding are SDR only. On Linux and FreeBSD, HDR output needs a Wayland window fully contained on an output with a complete PQ description and HDR target headroom through `color-management-v1`, plus a Vulkan surface exposing scRGB or HDR10; X11 stays SDR. Since v1.0.6, the window no longer requires a single-monitor desktop: multi-monitor setups work when the OpenNOW window stays entirely on one HDR output.
+HDR needs a 10-bit HEVC or AV1 hardware path on the platform and an HDR-capable output. H.264 and software decoding are SDR only. On Linux and FreeBSD, HDR output needs a Wayland window fully contained on an output with a complete PQ or KWin gamma 2.2 description and luminance headroom through `color-management-v1`, plus a Vulkan surface exposing scRGB or HDR10; X11 stays SDR. Since v1.0.6, the window no longer requires a single-monitor desktop: multi-monitor setups work when the OpenNOW window stays entirely on one HDR output. On `main` / upcoming **v1.0.8**, Wayland prefers HDR10 during playback (falls back to scRGB) and keeps the window in SDR until HDR video arrives; matching Linux 4K120 HDR offers no longer repeat scenes, and bundled FFmpeg Vulkan HEVC preserves long-term references.
 
 ## Recovery
 
@@ -66,7 +66,7 @@ The Qt CMake build always compiles `opennow-streamer-ffi` with Cargo's release p
 
 <ReleasePackageMatrixTable />
 
-Look for assets named `OpenNOW-Qt-…` in [GitHub Releases](https://github.com/OpenCloudGaming/OpenNOW/releases). Linux packages include a bundled FFmpeg fallback; GPU driver interfaces are discovered at runtime. The AppImage and DEB launcher adds the common VA-API driver directories to the search path when `LIBVA_DRIVERS_PATH` is not set. FreeBSD support is on `main` / coming in the next release and has no GitHub Releases package: build from source, link system FFmpeg plus host VA-API drivers, and update with `pkg upgrade` or by rebuilding a port.
+Look for assets named `OpenNOW-Qt-…` in [GitHub Releases](https://github.com/OpenCloudGaming/OpenNOW/releases). Linux packages include a bundled FFmpeg fallback; GPU driver interfaces are discovered at runtime. The AppImage and DEB launcher adds the common VA-API driver directories to the search path when `LIBVA_DRIVERS_PATH` is not set. FreeBSD support has shipped since v1.0.7 and has no GitHub Releases package: build from source, link system FFmpeg plus host VA-API drivers, and update with `pkg upgrade` or by rebuilding a port.
 
 ## Local JSON protocol
 

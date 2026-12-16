@@ -96,7 +96,7 @@ export const nativePlatformVideoPaths: NativePlatformVideoPath[] = [
   },
   {
     platform: 'FreeBSD',
-    concisePaths: 'VA-API hardware decode; system FFmpeg software on request; Vulkan presentation (on `main` / next release)',
+    concisePaths: 'VA-API hardware decode; system FFmpeg software on request; Vulkan presentation (since v1.0.7)',
     preferredPaths:
       'CMake treats FreeBSD like Linux for the streamer: host VA-API for hardware decode and system FFmpeg for Software (CPU), which is limited to 8-bit 4:2:0 SDR. V4L2 stays Linux-only. Presentation uses Vulkan. Auto never switches to software. Wayland HDR follows the same color-management-v1 path as Linux.',
   },
@@ -187,13 +187,14 @@ export const gstreamerRuntimeStrategies: GStreamerRuntimeStrategy[] = [
     referenceStrategy:
       'Same embedded FFI, built with bundled FFmpeg software decoding and native H.264 VA-API; GPU drivers stay on the host',
     releaseBehavior:
-      'AppImage recommended, with a `.zsync` sidecar for external delta-update tools. DEBs bundle Qt, QML plugins, SDL3, and the media runtime under `/opt/opennow`. The Flatpak (`io.github.opencloudgaming.OpenNOW`, x86_64) is a local or workflow build only and has no in-app updates',
-    artifacts: '`OpenNOW-Qt-<version>-Linux-<arch>.AppImage`, `.AppImage.zsync`, `.deb`; Flatpak via workflow or local build',
+      'AppImage recommended, with a `.zsync` sidecar for external delta-update tools. DEBs bundle Qt, QML plugins, SDL3, and the media runtime under `/opt/opennow`. Signed Flatpaks (`io.github.opencloudgaming.OpenNOW`, Linux x64 and ARM64, KDE runtime 6.11) are restored for upcoming v1.0.8 / `main`; they were omitted from Latest v1.0.7. Flatpak installs have no in-app updates—install a new `.flatpak` bundle or use `flatpak update` from a remote',
+    artifacts:
+      '`OpenNOW-Qt-<version>-Linux-<arch>.AppImage`, `.AppImage.zsync`, `.deb`; `.flatpak` on signed releases from v1.0.8 (also buildable via the Flatpak workflow or locally)',
   },
   {
     platform: 'FreeBSD',
     referenceStrategy:
-      'Same embedded FFI as Linux on `main` / the next release: system FFmpeg software decoding and native H.264 VA-API; GPU drivers stay on the host',
+      'Same embedded FFI as Linux since v1.0.7: system FFmpeg software decoding and native H.264 VA-API; GPU drivers stay on the host',
     releaseBehavior:
       'No GitHub Releases package, Flathub listing, or official FreeBSD port yet. Build from source. In-app updates are disabled; update with `pkg upgrade` or by rebuilding a port',
     artifacts: 'None published; a `.txz` asset is never selected for updates',
@@ -203,7 +204,7 @@ export const gstreamerRuntimeStrategies: GStreamerRuntimeStrategy[] = [
     referenceStrategy:
       'Embedded FFI inside the app bundle; stable packages are Developer ID–signed and notarized, nightlies use ad-hoc signatures and are not notarized',
     releaseBehavior:
-      'DMG or ZIP installs to Applications on macOS 13 or later. Published Latest v1.0.6 ships signed and notarized DMGs for Apple Silicon and Intel (Intel DMG available since v1.0.4); the ZIP is Apple Silicon only. Nightlies publish the DMGs only',
+      'DMG or ZIP installs to Applications on macOS 13 or later. Published Latest v1.0.7 ships signed and notarized DMGs for Apple Silicon and Intel (Intel DMG available since v1.0.4); the ZIP is Apple Silicon only. Nightlies publish the DMGs only',
     artifacts:
       '`OpenNOW-Qt-<version>-Darwin-arm64.dmg`, `.zip`; Intel `Darwin-x64.dmg` (and `.zip` when published)',
   },
